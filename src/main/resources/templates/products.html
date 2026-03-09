@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product Management</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right,#ffd6e7,#ffeaf4);
+            padding:40px;
+        }
+
+        h2{
+            text-align:center;
+            color:#d63384;
+        }
+
+        .container{
+            width:900px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .add-btn{
+            background:#ff4da6;
+            color:white;
+            padding:10px 18px;
+            text-decoration:none;
+            border-radius:6px;
+            font-weight:bold;
+        }
+
+        .add-btn:hover{
+            background:#e60073;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th{
+            background:#ff80bf;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            text-align:center;
+            border-bottom:1px solid #eee;
+        }
+
+        tr:hover{
+            background:#fff0f7;
+        }
+
+        img{
+            border-radius:6px;
+            box-shadow:0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .action a{
+            padding:6px 12px;
+            text-decoration:none;
+            border-radius:5px;
+            font-size:14px;
+        }
+
+        .edit{
+            background:#ffc107;
+            color:black;
+        }
+
+        .delete{
+            background:#dc3545;
+            color:white;
+        }
+
+        .edit:hover{
+            background:#e0a800;
+        }
+
+        .delete:hover{
+            background:#c82333;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌸 Product Management 🌸</h2>
+
+    <a href="/create" class="add-btn">+ Add Product</a>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="p : ${products}">
+
+            <td th:text="${p.name}"></td>
+
+            <td th:text="${p.price}"></td>
+
+            <td th:text="${p.category != null ? p.category.name : 'Chưa có'}"></td>
+
+            <td>
+                <img th:src="@{'/images/' + ${p.image}}" width="90">
+            </td>
+
+            <td class="action">
+
+                <a class="edit" th:href="@{'/edit/' + ${p.id}}">Edit</a>
+
+                <a class="delete" th:href="@{'/delete/' + ${p.id}}"
+                   onclick="return confirm('Delete product?')">Delete</a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

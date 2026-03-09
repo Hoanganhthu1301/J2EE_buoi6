@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#ffe6f2;
+        }
+
+        .container{
+            width:400px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            margin-top:60px;
+            border-radius:8px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            color:#e60073;
+        }
+
+        input,select{
+            width:100%;
+            padding:8px;
+            margin:8px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#ff4da6;
+            border:none;
+            color:white;
+            font-size:16px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Product</h2>
+
+    <form action="/save" method="post" enctype="multipart/form-data">
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Price</label>
+        <input type="number" name="price" required>
+
+        <label>Category</label>
+        <select name="category.id">
+
+            <option th:each="c:${categories}"
+                    th:value="${c.id}"
+                    th:text="${c.name}">
+            </option>
+
+        </select>
+
+        <label>Image</label>
+        <input type="file" name="imageFile">
+
+        <button type="submit">Save</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
