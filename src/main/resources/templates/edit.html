@@ -5,7 +5,6 @@
     <title>Edit Product</title>
 
     <style>
-
         body{
             font-family: Arial;
             background:#ffe6f2;
@@ -44,18 +43,14 @@
             color:white;
             font-size:16px;
         }
-
     </style>
-
 </head>
 
 <body>
-
 <div class="container">
-
     <h2>Edit Product</h2>
 
-    <form action="/save" method="post" enctype="multipart/form-data">
+    <form th:action="@{/product/update}" method="post" enctype="multipart/form-data">
 
         <input type="hidden" name="id" th:value="${product.id}">
 
@@ -67,13 +62,11 @@
 
         <label>Category</label>
         <select name="category.id">
-
-            <option th:each="c:${categories}"
+            <option th:each="c : ${categories}"
                     th:value="${c.id}"
                     th:text="${c.name}"
                     th:selected="${product.category != null && product.category.id == c.id}">
             </option>
-
         </select>
 
         <label>Change Image</label>
@@ -85,10 +78,7 @@
         </div>
 
         <button type="submit">Update</button>
-
     </form>
-
 </div>
-
 </body>
 </html>

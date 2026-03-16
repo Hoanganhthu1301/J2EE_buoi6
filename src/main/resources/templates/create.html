@@ -5,7 +5,6 @@
     <title>Add Product</title>
 
     <style>
-
         body{
             font-family: Arial;
             background:#ffe6f2;
@@ -40,18 +39,14 @@
             color:white;
             font-size:16px;
         }
-
     </style>
-
 </head>
 
 <body>
-
 <div class="container">
-
     <h2>Add Product</h2>
 
-    <form action="/save" method="post" enctype="multipart/form-data">
+    <form th:action="@{/product/add}" method="post" enctype="multipart/form-data">
 
         <label>Name</label>
         <input type="text" name="name" required>
@@ -61,22 +56,17 @@
 
         <label>Category</label>
         <select name="category.id">
-
-            <option th:each="c:${categories}"
+            <option th:each="c : ${categories}"
                     th:value="${c.id}"
                     th:text="${c.name}">
             </option>
-
         </select>
 
         <label>Image</label>
         <input type="file" name="imageFile">
 
         <button type="submit">Save</button>
-
     </form>
-
 </div>
-
 </body>
 </html>
