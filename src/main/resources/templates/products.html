@@ -1,143 +1,280 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
-    <title>Product Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
 
     <style>
-
-        body{
-            font-family: Arial;
-            background: linear-gradient(to right,#ffd6e7,#ffeaf4);
-            padding:40px;
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
         }
 
-        h2{
-            text-align:center;
-            color:#d63384;
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #ffeaf4, #fff5fa);
+            min-height:100vh;
+            padding:40px 20px;
+            color:#333;
         }
 
         .container{
-            width:900px;
+            max-width:1100px;
             margin:auto;
-            background:white;
+            background:#ffffff;
+            border-radius:20px;
             padding:30px;
-            border-radius:10px;
-            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:15px;
+            margin-bottom:25px;
+        }
+
+        .title-box h2{
+            font-size:32px;
+            color:#d63384;
+            margin-bottom:6px;
+        }
+
+        .title-box p{
+            color:#777;
+            font-size:15px;
         }
 
         .add-btn{
-            background:#ff4da6;
+            display:inline-block;
+            background:linear-gradient(135deg, #ff4da6, #d63384);
             color:white;
-            padding:10px 18px;
             text-decoration:none;
-            border-radius:6px;
+            padding:12px 20px;
+            border-radius:10px;
             font-weight:bold;
+            box-shadow:0 6px 16px rgba(214, 51, 132, 0.25);
+            transition:0.25s;
         }
 
         .add-btn:hover{
-            background:#e60073;
+            transform:translateY(-2px);
+            opacity:0.95;
+        }
+
+        .table-wrapper{
+            overflow-x:auto;
+            border-radius:16px;
+            border:1px solid #f4d4e4;
         }
 
         table{
             width:100%;
             border-collapse:collapse;
-            margin-top:20px;
+            background:white;
         }
 
-        th{
-            background:#ff80bf;
+        thead th{
+            background:linear-gradient(135deg, #ff80bf, #ff4da6);
             color:white;
-            padding:12px;
-        }
-
-        td{
-            padding:10px;
+            padding:15px;
+            font-size:15px;
             text-align:center;
-            border-bottom:1px solid #eee;
         }
 
-        tr:hover{
-            background:#fff0f7;
+        tbody td{
+            padding:16px 12px;
+            text-align:center;
+            border-bottom:1px solid #f5e3ec;
+            vertical-align:middle;
         }
 
-        img{
-            border-radius:6px;
-            box-shadow:0 3px 8px rgba(0,0,0,0.2);
+        tbody tr:hover{
+            background:#fff7fb;
+            transition:0.2s;
         }
 
-        .action a{
+        .product-name{
+            font-weight:bold;
+            color:#444;
+        }
+
+        .price{
+            color:#e83e8c;
+            font-weight:bold;
+        }
+
+        .category-badge{
+            display:inline-block;
             padding:6px 12px;
+            border-radius:999px;
+            background:#ffe3f1;
+            color:#c21875;
+            font-size:13px;
+            font-weight:bold;
+        }
+
+        .product-img{
+            width:110px;
+            height:80px;
+            object-fit:cover;
+            border-radius:10px;
+            border:1px solid #f2d3e3;
+            box-shadow:0 4px 10px rgba(0,0,0,0.08);
+            background:#fafafa;
+        }
+
+        .no-image{
+            display:inline-block;
+            width:110px;
+            height:80px;
+            line-height:80px;
+            border-radius:10px;
+            background:#f8f0f4;
+            color:#999;
+            font-size:13px;
+            border:1px dashed #e6bfd1;
+        }
+
+        .action{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:8px 14px;
+            border-radius:8px;
             text-decoration:none;
-            border-radius:5px;
             font-size:14px;
+            font-weight:bold;
+            transition:0.2s;
         }
 
         .edit{
-            background:#ffc107;
-            color:black;
-        }
-
-        .delete{
-            background:#dc3545;
-            color:white;
+            background:#ffd666;
+            color:#5c4300;
         }
 
         .edit:hover{
-            background:#e0a800;
+            background:#ffca2c;
+        }
+
+        .delete{
+            background:#ff5c75;
+            color:white;
         }
 
         .delete:hover{
-            background:#c82333;
+            background:#e63956;
         }
 
-    </style>
+        .empty-box{
+            text-align:center;
+            padding:30px;
+            color:#999;
+            font-style:italic;
+        }
 
+        @media(max-width:768px){
+            .header{
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            .title-box h2{
+                font-size:26px;
+            }
+
+            thead th, tbody td{
+                padding:12px 8px;
+                font-size:14px;
+            }
+
+            .product-img,
+            .no-image{
+                width:90px;
+                height:65px;
+                line-height:65px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <h2>🌸 Product Management 🌸</h2>
+    <div class="header">
+        <div class="title-box">
+            <h2>🌸 Product Management 🌸</h2>
+            <p>Danh sách sản phẩm trong hệ thống</p>
+        </div>
 
-    <a href="/create" class="add-btn">+ Add Product</a>
+        <div sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/product/add}" class="add-btn">+ Add Product</a>
+        </div>
+    </div>
 
-    <table>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Image</th>
+                <th sec:authorize="hasRole('ADMIN')">Action</th>
+            </tr>
+            </thead>
 
-        <tr>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Category</th>
-            <th>Image</th>
-            <th>Action</th>
-        </tr>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(products)}">
+                <td colspan="5" class="empty-box">Chưa có sản phẩm nào.</td>
+            </tr>
 
-        <tr th:each="p : ${products}">
+            <tr th:each="p : ${products}">
+                <td class="product-name" th:text="${p.name}"></td>
 
-            <td th:text="${p.name}"></td>
+                <td class="price" th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
 
-            <td th:text="${p.price}"></td>
+                <td>
+                    <span class="category-badge"
+                          th:text="${p.category != null ? p.category.name : 'Chưa có'}"></span>
+                </td>
 
-            <td th:text="${p.category != null ? p.category.name : 'Chưa có'}"></td>
+                <td>
+                    <img th:if="${p.image != null and !#strings.isEmpty(p.image)}"
+                         th:src="@{${p.image}}"
+                         alt="Product Image"
+                         class="product-img">
 
-            <td>
-                <img th:src="@{'/images/' + ${p.image}}" width="90">
-            </td>
+                    <span th:if="${p.image == null or #strings.isEmpty(p.image)}"
+                          class="no-image">No image</span>
+                </td>
 
-            <td class="action">
-
-                <a class="edit" th:href="@{'/edit/' + ${p.id}}">Edit</a>
-
-                <a class="delete" th:href="@{'/delete/' + ${p.id}}"
-                   onclick="return confirm('Delete product?')">Delete</a>
-
-            </td>
-
-        </tr>
-
-    </table>
+                <td sec:authorize="hasRole('ADMIN')">
+                    <div class="action">
+                        <a class="btn edit" th:href="@{/product/edit/{id}(id=${p.id})}">Edit</a>
+                        <a class="btn delete"
+                           th:href="@{/product/delete/{id}(id=${p.id})}"
+                           onclick="return confirm('Delete product?')">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 
 </div>
 

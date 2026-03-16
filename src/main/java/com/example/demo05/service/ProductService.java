@@ -11,21 +11,17 @@ import java.util.List;
 public class ProductService {
 
     @Autowired
-    private ProductRepository repo;
+    private ProductRepository productRepository;
 
-    public List<Product> getAll(){
-        return repo.findAll();
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
     }
 
-    public void save(Product p){
-        repo.save(p);
+    public void save(Product product) {
+        productRepository.save(product);
     }
 
-    public Product getById(Long id){
-        return repo.findById(id).orElse(null);
-    }
-
-    public void delete(Long id){
-        repo.deleteById(id);
+    public void delete(Long id) {
+        productRepository.deleteById(id);
     }
 }
